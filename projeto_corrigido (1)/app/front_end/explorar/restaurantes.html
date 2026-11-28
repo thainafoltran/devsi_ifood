@@ -1,0 +1,9 @@
+{% extends "base2.html" %}{% block titulo %}Restaurantes{% endblock %}
+{% block conteudo %}
+<h2>Restaurantes</h2>
+{% include "explorar/_filtros.html" %}
+<div class="grid">
+{% for r in restaurantes %}{% include "explorar/_restaurante_card.html" %}
+{% else %}<p class="mut">Nenhum restaurante encontrado.</p>{% endfor %}
+</div>
+{% endblock %}

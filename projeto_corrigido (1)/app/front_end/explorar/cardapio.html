@@ -1,0 +1,20 @@
+{% extends "base2.html" %}{% block titulo %}{{ r.nome }}{% endblock %}
+{% block conteudo %}
+<div class="card">
+  <div class="row"><h2 style="flex:1;margin:0">{{ r.nome }}</h2>
+    <form method="post" action="{{ url_for('explorar.favoritar_restaurante', restaurante_id=r.id) }}">
+      <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+      <button class="btn sec sm" title="{{ 'Remover dos favoritos' if r.favorito else 'Favoritar' }}">{{ '♥ Favorito' if r.favorito else '♡ Favoritar' }}</button></form></div>
+  <span class="tag">{{ r.categoria }}</span> ⭐ {{ '%.1f'|format(r.avaliacao) }}
+  <span class="mut"> · {{ r.tempo_entrega_min }}-{{ r.tempo_entrega_max }} min · frete {{ r.taxa_entrega|brl }} · {{ r.endereco }}, {{ r.cidade }}</span>
+  {% if r.descricao %}<p class="mut">{{ r.descricao }}</p>{% endif %}
+</div>
+<h3>Cardápio</h3>
+{% set ns = namespace(cat=None) %}
+{% for p in produtos %}
+  {% if p.categoria != ns.cat %}{% if ns.cat is not none %}</div>{% endif %}{% set ns.cat = p.categoria %}
+  <h4 style="margin:1rem 0 .4rem">{{ p.categoria }}</h4><div class="grid">{% endif %}
+  {% include "explorar/_produto_card.html" %}
+{% else %}<p class="mut">Este restaurante ainda não tem produtos disponíveis.</p>{% endfor %}
+{% if produtos %}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base2.html" %}{% block titulo %}{{ 'Editar produto' if produto and produto.id else 'Novo produto' }}{% endblock %}
+{% block conteudo %}
+{% set aba = 'produtos' %}{% include 'gestao/_nav.html' %}
+<div class="card form">
+<h2>{{ 'Editar produto' if produto and produto.id else 'Novo produto' }}</h2>
+<form method="post">
+  <label>Restaurante</label>
+  <select class="full" name="restaurante_id" required>
+    <option value="">Selecione...</option>
+    {% for r in restaurantes %}<option value="{{ r.id }}" {{ 'selected' if produto and produto.restaurante_id|string == r.id|string else '' }}>{{ r.nome }}</option>{% endfor %}
+  </select>
+  <label>Nome do produto</label>
+  <input class="full" type="text" name="nome" value="{{ produto.nome if produto else '' }}" required>
+  <label>Descrição</label>
+  <textarea class="full" name="descricao" rows="2">{{ produto.descricao if produto and produto.descricao else '' }}</textarea>
+  <label>Categoria</label>
+  <select class="full" name="categoria" required>
+    <option value="">Selecione...</option>
+    {% for cat in categorias %}<option value="{{ cat }}" {{ 'selected' if produto and produto.categoria == cat else '' }}>{{ cat }}</option>{% endfor %}
+  </select>
+  <label>Preço (R$)</label>
+  <input type="text" name="preco" size="10" value="{{ produto.preco if produto else '' }}" required>
+  <label>URL da imagem</label>
+  <input class="full" type="text" name="imagem_url" value="{{ produto.imagem_url if produto and produto.imagem_url else '' }}">
+  {% if produto and produto.id %}
+  <label style="font-weight:400"><input type="checkbox" name="disponivel" {{ 'checked' if produto.disponivel else '' }}> Produto disponível</label>
+  {% endif %}
+  <p><button class="btn" type="submit">Salvar</button> <a class="btn sec" href="{{ url_for('produtos.listar') }}">Cancelar</a></p>
+</form></div>
+{% endblock %}

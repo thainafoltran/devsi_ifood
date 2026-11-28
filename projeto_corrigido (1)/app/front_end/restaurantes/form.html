@@ -1,0 +1,37 @@
+{% extends "base2.html" %}{% block titulo %}{{ 'Editar restaurante' if restaurante and restaurante.id else 'Novo restaurante' }}{% endblock %}
+{% block conteudo %}
+{% set aba = 'restaurantes' %}{% include 'gestao/_nav.html' %}
+<div class="card form">
+<h2>{{ 'Editar restaurante' if restaurante and restaurante.id else 'Novo restaurante' }}</h2>
+<form method="post">
+  <label>Dono (conta responsável)</label>
+  <select class="full" name="conta_id" required>
+    <option value="">Selecione...</option>
+    {% for c in contas %}
+      <option value="{{ c.id }}" {{ 'selected' if (restaurante and restaurante.conta_id|string == c.id|string) or (not restaurante and dono_padrao == c.id) else '' }}>{{ c.nome }} ({{ c.email }})</option>
+    {% endfor %}
+  </select>
+  <p class="mut">Os pedidos deste restaurante aparecem no <b>Painel Loja</b> da conta dona.</p>
+  <label>Nome do restaurante</label>
+  <input class="full" type="text" name="nome" value="{{ restaurante.nome if restaurante else '' }}" required>
+  <label>Categoria</label>
+  <input class="full" type="text" name="categoria" placeholder="Ex: Pizza, Japonesa, Lanches" value="{{ restaurante.categoria if restaurante else '' }}" required>
+  <label>Descrição</label>
+  <textarea class="full" name="descricao" rows="2">{{ restaurante.descricao if restaurante and restaurante.descricao else '' }}</textarea>
+  <label>Endereço</label>
+  <input class="full" type="text" name="endereco" value="{{ restaurante.endereco if restaurante else '' }}" required>
+  <label>Cidade</label>
+  <input class="full" type="text" name="cidade" value="{{ restaurante.cidade if restaurante else '' }}" required>
+  <label>Telefone</label>
+  <input class="full" type="text" name="telefone" value="{{ restaurante.telefone if restaurante and restaurante.telefone else '' }}">
+  <div class="row">
+    <div><label>Taxa de entrega (R$)</label><input type="text" name="taxa_entrega" size="8" value="{{ restaurante.taxa_entrega if restaurante else '0.00' }}" required></div>
+    <div><label>Tempo mín. (min)</label><input type="number" name="tempo_entrega_min" style="width:6rem" value="{{ restaurante.tempo_entrega_min if restaurante else 30 }}" required></div>
+    <div><label>Tempo máx. (min)</label><input type="number" name="tempo_entrega_max" style="width:6rem" value="{{ restaurante.tempo_entrega_max if restaurante else 45 }}" required></div>
+  </div>
+  {% if restaurante and restaurante.id %}
+  <label style="font-weight:400"><input type="checkbox" name="ativo" {{ 'checked' if restaurante.ativo else '' }}> Restaurante ativo</label>
+  {% endif %}
+  <p><button class="btn" type="submit">Salvar</button> <a class="btn sec" href="{{ url_for('restaurantes.listar') }}">Cancelar</a></p>
+</form></div>
+{% endblock %}

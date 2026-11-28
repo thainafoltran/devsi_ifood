@@ -1,0 +1,20 @@
+{% extends "base2.html" %}{% block titulo %}Painel Loja{% endblock %}
+{% block conteudo %}
+<h2>Painel Loja — pedidos recebidos</h2>
+{% if not meus_restaurantes %}
+<div class="card">
+  <p>Esta conta ({{ usuario.nome }}) ainda não é dona de nenhum restaurante, por isso não há pedidos para mostrar aqui.</p>
+  <p class="mut">O Painel Loja lista os pedidos feitos <b>nos restaurantes dos quais a conta é dona</b>. Os pedidos que você faz como cliente ficam em <a href="{{ url_for('pedidos.listar') }}">Pedidos</a>.</p>
+  <a class="btn" href="{{ url_for('restaurantes.criar') }}">Cadastrar meu restaurante</a>
+</div>
+{% else %}
+<p class="mut">Restaurantes desta conta: {% for r in meus_restaurantes %}<span class="tag">{{ r.nome }}</span> {% endfor %}<br>
+Pedidos que você faz como cliente ficam em <a href="{{ url_for('pedidos.listar') }}">Pedidos</a>.</p>
+{% for p in pedidos %}<div class="card row">
+  <div style="flex:1"><b>#{{ '%06d'|format(p.id) }}</b> · {{ p.restaurante_nome }} · {{ p.cliente_nome }}<br>
+  <span class="mut">{{ p.criado_em }} · {{ p.total|brl }} · {{ 'Entrega' if p.tipo_entrega=='entrega' else 'Retirada' }}</span></div>
+  <span class="tag">{{ rotulos[p.status] }}</span>
+  {% if p.proximo %}<form method="post" action="{{ url_for('pedidos.avancar', pedido_id=p.id) }}"><button class="btn sm">→ {{ rotulos[p.proximo] }}</button></form>{% endif %}
+</div>{% else %}<p class="mut">Nenhum pedido recebido ainda pelos seus restaurantes.</p>{% endfor %}
+{% endif %}
+{% endblock %}

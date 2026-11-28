@@ -1,0 +1,26 @@
+{% extends "base2.html" %}{% block titulo %}Lanches e refeições (gestão){% endblock %}
+{% block conteudo %}
+{% set aba = 'produtos' %}{% include 'gestao/_nav.html' %}
+<div class="row"><h2 style="flex:1">{{ 'Cardápio do restaurante' if restaurante_id else 'Todos os lanches e refeições' }}</h2>
+  <a class="btn" href="{{ url_for('produtos.criar') }}">+ Novo produto</a></div>
+<form method="get" class="card row">
+  <select name="restaurante_id" onchange="this.form.submit()">
+    <option value="">Todos os restaurantes</option>
+    {% for r in restaurantes %}<option value="{{ r.id }}" {{ 'selected' if restaurante_id == r.id else '' }}>{{ r.nome }}</option>{% endfor %}
+  </select>
+</form>
+<div class="card scroll-x"><table>
+  <tr><th>#</th><th>Nome</th><th>Restaurante</th><th>Categoria</th><th>Preço</th><th>Disponível</th><th></th></tr>
+  {% for p in produtos %}
+  <tr>
+    <td>{{ p.id }}</td><td>{{ p.nome }}</td><td>{{ p.restaurante_nome }}</td><td>{{ p.categoria }}</td><td>{{ p.preco|brl }}</td>
+    <td><span class="tag {{ 'ok' if p.disponivel else 'off' }}">{{ 'Sim' if p.disponivel else 'Não' }}</span></td>
+    <td><div class="row">
+      <a class="btn sec sm" href="{{ url_for('produtos.detalhe', produto_id=p.id) }}">Ver</a>
+      <a class="btn sec sm" href="{{ url_for('produtos.editar', produto_id=p.id) }}">Editar</a>
+      <form action="{{ url_for('produtos.excluir', produto_id=p.id) }}" method="post" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
+        <button class="btn sm">Excluir</button></form></div></td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="mut">Nenhum produto cadastrado ainda.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

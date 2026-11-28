@@ -1,0 +1,16 @@
+{% extends "base2.html" %}{% block titulo %}Detalhes do produto{% endblock %}
+{% block conteudo %}
+{% set aba = 'produtos' %}{% include 'gestao/_nav.html' %}
+<div class="card form dl">
+  <h2>{{ produto.nome }}</h2>
+  {% if produto.imagem_url %}<p><img src="{{ produto.imagem_url }}" alt="{{ produto.nome }}" style="max-width:100%;border-radius:8px"></p>{% endif %}
+  <p><b>Restaurante:</b> {{ produto.restaurante_nome }}</p>
+  <p><b>Categoria:</b> {{ produto.categoria }}</p>
+  <p><b>Descrição:</b> {{ produto.descricao or '-' }}</p>
+  <p><b>Preço:</b> {{ produto.preco|brl }}</p>
+  <p><b>Disponível:</b> {{ 'Sim' if produto.disponivel else 'Não' }}</p>
+  <p><b>Criado em:</b> {{ produto.data_criacao }}</p>
+  <p><a class="btn sec" href="{{ url_for('produtos.editar', produto_id=produto.id) }}">Editar</a>
+     <a class="btn sec" href="{{ url_for('produtos.listar') }}">← Voltar</a></p>
+</div>
+{% endblock %}

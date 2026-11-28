@@ -1,0 +1,20 @@
+{% extends "base2.html" %}{% block titulo %}Detalhes do restaurante{% endblock %}
+{% block conteudo %}
+{% set aba = 'restaurantes' %}{% include 'gestao/_nav.html' %}
+<div class="card form dl">
+  <h2>{{ restaurante.nome }}</h2>
+  <p><b>Categoria:</b> {{ restaurante.categoria }}</p>
+  <p><b>Descrição:</b> {{ restaurante.descricao or '-' }}</p>
+  <p><b>Endereço:</b> {{ restaurante.endereco }} - {{ restaurante.cidade }}</p>
+  <p><b>Telefone:</b> {{ restaurante.telefone or '-' }}</p>
+  <p><b>Taxa de entrega:</b> {{ restaurante.taxa_entrega|brl }}</p>
+  <p><b>Tempo de entrega:</b> {{ restaurante.tempo_entrega_min }}-{{ restaurante.tempo_entrega_max }} min</p>
+  <p><b>Avaliação:</b> {{ restaurante.avaliacao }} ⭐</p>
+  <p><b>Dono:</b> {{ restaurante.dono_nome }} ({{ restaurante.dono_email }})</p>
+  <p><b>Status:</b> {{ 'Ativo' if restaurante.ativo else 'Inativo' }}</p>
+  <p><b>Criado em:</b> {{ restaurante.data_criacao }}</p>
+  <p><a class="btn sec" href="{{ url_for('produtos.listar', restaurante_id=restaurante.id) }}">Ver cardápio</a>
+     <a class="btn sec" href="{{ url_for('restaurantes.editar', restaurante_id=restaurante.id) }}">Editar</a>
+     <a class="btn sec" href="{{ url_for('restaurantes.listar') }}">← Voltar</a></p>
+</div>
+{% endblock %}
