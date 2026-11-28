@@ -1,0 +1,14 @@
+{% extends "base2.html" %}{% block titulo %}Favoritos{% endblock %}
+{% block conteudo %}
+<h2>♥ Meus favoritos</h2>
+<h3>Restaurantes</h3>
+<div class="grid">
+{% for r in restaurantes %}{% include "explorar/_restaurante_card.html" %}
+{% else %}<p class="mut">Você ainda não favoritou nenhum restaurante. <a href="{{ url_for('explorar.restaurantes') }}">Ver restaurantes</a></p>{% endfor %}
+</div>
+<h3 style="margin-top:1.4rem">Lanches e refeições</h3>
+<div class="grid">
+{% for p in produtos %}{% include "explorar/_produto_card.html" %}
+{% else %}<p class="mut">Você ainda não favoritou nenhum produto. Toque no ♡ de um produto para salvar aqui. <a href="{{ url_for('explorar.produtos') }}">Ver produtos</a></p>{% endfor %}
+</div>
+{% endblock %}
