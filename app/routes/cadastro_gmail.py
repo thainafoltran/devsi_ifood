@@ -48,6 +48,9 @@ def callback():
     )
 
     if conta:
+        if not conta["ativo"]:
+            flash("Essa conta está desativada. Reative-a em Gestão > Contas.", "danger")
+            return redirect(url_for("auth_codigo.entrar"))
         conta_id = conta["id"]
         flash(f"Bem-vindo de volta, {conta['nome']}!", "success")
     else:
