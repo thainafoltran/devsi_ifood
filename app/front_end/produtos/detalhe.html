@@ -1,21 +1,16 @@
-{% extends "base2.html" %}
-{% block title %}Detalhes do produto{% endblock %}
-{% block content %}
-  <h2 class="mb-4">{{ produto.nome }}</h2>
-
-  <div class="card shadow-sm" style="max-width:480px;">
-    {% if produto.imagem_url %}
-      <img src="{{ produto.imagem_url }}" class="card-img-top" alt="{{ produto.nome }}">
-    {% endif %}
-    <div class="card-body">
-      <p><strong>Restaurante:</strong> {{ produto.restaurante_nome }}</p>
-      <p><strong>Categoria:</strong> {{ produto.categoria }}</p>
-      <p><strong>Descrição:</strong> {{ produto.descricao or '-' }}</p>
-      <p><strong>Preço:</strong> R$ {{ "%.2f"|format(produto.preco) }}</p>
-      <p><strong>Disponível:</strong> {{ 'Sim' if produto.disponivel else 'Não' }}</p>
-      <p><strong>Criado em:</strong> {{ produto.data_criacao }}</p>
-    </div>
-  </div>
-
-  <a href="{{ url_for('produtos.listar') }}" class="btn btn-link mt-3">← Voltar</a>
+{% extends "base2.html" %}{% block titulo %}Detalhes do produto{% endblock %}
+{% block conteudo %}
+{% set aba = 'produtos' %}{% include 'gestao/_nav.html' %}
+<div class="card form dl">
+  <h2>{{ produto.nome }}</h2>
+  {% if produto.imagem_url %}<p><img src="{{ produto.imagem_url }}" alt="{{ produto.nome }}" style="max-width:100%;border-radius:8px"></p>{% endif %}
+  <p><b>Restaurante:</b> {{ produto.restaurante_nome }}</p>
+  <p><b>Categoria:</b> {{ produto.categoria }}</p>
+  <p><b>Descrição:</b> {{ produto.descricao or '-' }}</p>
+  <p><b>Preço:</b> {{ produto.preco|brl }}</p>
+  <p><b>Disponível:</b> {{ 'Sim' if produto.disponivel else 'Não' }}</p>
+  <p><b>Criado em:</b> {{ produto.data_criacao }}</p>
+  <p><a class="btn sec" href="{{ url_for('produtos.editar', produto_id=produto.id) }}">Editar</a>
+     <a class="btn sec" href="{{ url_for('produtos.listar') }}">← Voltar</a></p>
+</div>
 {% endblock %}

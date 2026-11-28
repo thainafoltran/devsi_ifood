@@ -1,7 +1,7 @@
 <div class="card">
   <div class="row"><b style="flex:1">{{ p.nome }}</b>
-  {% if usuario %}<form method="post" action="{{ url_for('explorar.favoritar_produto', produto_id=p.id) }}">
-    <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}"><button class="btn sec sm">{{ '♥' if p.favorito else '♡' }}</button></form>{% endif %}</div>
+  <form method="post" action="{{ url_for('explorar.favoritar_produto', produto_id=p.id) }}">
+    <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}"><button class="btn sec sm" title="{{ 'Remover dos favoritos' if p.favorito else 'Favoritar' }}">{{ '♥' if p.favorito else '♡' }}</button></form></div>
   <span class="tag">{{ p.categoria }}</span>
   {% if p.restaurante_nome %}<span class="mut"> · <a href="{{ url_for('explorar.cardapio', restaurante_id=p.restaurante_id) }}">{{ p.restaurante_nome }}</a>{% if p.distancia_km is not none %} · {{ p.distancia_km }} km{% endif %}</span>{% endif %}
   <p class="mut">{{ p.descricao or '' }}</p>

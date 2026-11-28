@@ -141,8 +141,13 @@ def editar(conta_id):
 # DELETE
 @contas_bp.route("/<int:conta_id>/excluir", methods=["POST"])
 def excluir(conta_id):
-    run_query("DELETE FROM contas WHERE id = ?", (conta_id,), commit=True)
-    flash("Conta excluída com sucesso!", "success")
+    try:
+        run_query("DELETE FROM contas WHERE id = ?", (conta_id,), commit=True)
+        flash("Conta excluída com sucesso!", "success")
+    except IntegrityError:
+        # a conta tem pedidos (histórico) -> não pode ser apagada; fica desativada
+        run_query("UPDATE contas SET ativo = 0 WHERE id = ?", (conta_id,), commit=True)
+        flash("Essa conta tem pedidos no histórico e não pode ser apagada. Ela foi desativada.", "warning")
     return redirect(url_for("contas.listar"))
 
 # TROCA RÁPIDA DE CONTA

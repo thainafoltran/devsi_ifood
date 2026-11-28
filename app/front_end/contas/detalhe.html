@@ -1,18 +1,15 @@
-{% extends "base2.html" %}
-{% block titulo %}Detalhes da conta{% endblock %}
-{% block conte %}
-  <h2 class="mb-4">Detalhes da conta</h2>
-
-  <div class="card shadow-sm" style="max-width:480px;">
-    <div class="card-body">
-      <p><strong>Nome:</strong> {{ conta.nome }}</p>
-      <p><strong>E-mail:</strong> {{ conta.email }}</p>
-      <p><strong>Tipo de login:</strong> {{ conta.tipo_login }}</p>
-      <p><strong>Telefone:</strong> {{ conta.telefone or '-' }}</p>
-      <p><strong>Status:</strong> {{ 'Ativa' if conta.ativo else 'Inativa' }}</p>
-      <p><strong>Criada em:</strong> {{ conta.data_criacao }}</p>
-    </div>
-  </div>
-
-  <a href="{{ url_for('contas.listar') }}" class="btn btn-link mt-3">← Voltar</a>
+{% extends "base2.html" %}{% block titulo %}Detalhes da conta{% endblock %}
+{% block conteudo %}
+{% set aba = 'contas' %}{% include 'gestao/_nav.html' %}
+<div class="card form dl">
+  <h2>Detalhes da conta</h2>
+  <p><b>Nome:</b> {{ conta.nome }}</p>
+  <p><b>E-mail:</b> {{ conta.email }}</p>
+  <p><b>Tipo de login:</b> {{ conta.tipo_login }}</p>
+  <p><b>Telefone:</b> {{ conta.telefone or '-' }}</p>
+  <p><b>Status:</b> {{ 'Ativa' if conta.ativo else 'Inativa' }}</p>
+  <p><b>Criada em:</b> {{ conta.data_criacao }}</p>
+  <p><a class="btn sec" href="{{ url_for('contas.editar', conta_id=conta.id) }}">Editar</a>
+     <a class="btn sec" href="{{ url_for('contas.listar') }}">← Voltar</a></p>
+</div>
 {% endblock %}

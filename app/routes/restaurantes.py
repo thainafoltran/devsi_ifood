@@ -179,6 +179,11 @@ def editar(restaurante_id):
 # DELETE
 @restaurantes_bp.route("/<int:restaurante_id>/excluir", methods=["POST"])
 def excluir(restaurante_id):
-    run_query("DELETE FROM restaurantes WHERE id = ?", (restaurante_id,), commit=True)
-    flash("Restaurante excluído com sucesso!", "success")
+    try:
+        run_query("DELETE FROM restaurantes WHERE id = ?", (restaurante_id,), commit=True)
+        flash("Restaurante excluído com sucesso!", "success")
+    except IntegrityError:
+        # o restaurante tem pedidos (histórico) -> não pode ser apagado; fica desativado
+        run_query("UPDATE restaurantes SET ativo = 0 WHERE id = ?", (restaurante_id,), commit=True)
+        flash("Esse restaurante tem pedidos no histórico e não pode ser apagado. Ele foi desativado.", "warning")
     return redirect(url_for("restaurantes.listar"))

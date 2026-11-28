@@ -1,23 +1,20 @@
-{% extends "base2.html" %}
-{% block title %}Detalhes do restaurante{% endblock %}
-{% block content %}
-  <h2 class="mb-4">{{ restaurante.nome }}</h2>
-
-  <div class="card shadow-sm" style="max-width:560px;">
-    <div class="card-body">
-      <p><strong>Categoria:</strong> {{ restaurante.categoria }}</p>
-      <p><strong>Descrição:</strong> {{ restaurante.descricao or '-' }}</p>
-      <p><strong>Endereço:</strong> {{ restaurante.endereco }} - {{ restaurante.cidade }}</p>
-      <p><strong>Telefone:</strong> {{ restaurante.telefone or '-' }}</p>
-      <p><strong>Taxa de entrega:</strong> R$ {{ "%.2f"|format(restaurante.taxa_entrega) }}</p>
-      <p><strong>Tempo de entrega:</strong> {{ restaurante.tempo_entrega_min }}-{{ restaurante.tempo_entrega_max }} min</p>
-      <p><strong>Avaliação:</strong> {{ restaurante.avaliacao }} ⭐</p>
-      <p><strong>Dono:</strong> {{ restaurante.dono_nome }} ({{ restaurante.dono_email }})</p>
-      <p><strong>Status:</strong> {{ 'Ativo' if restaurante.ativo else 'Inativo' }}</p>
-      <p><strong>Criado em:</strong> {{ restaurante.data_criacao }}</p>
-    </div>
-  </div>
-
-  <a href="{{ url_for('produtos.listar', restaurante_id=restaurante.id) }}" class="btn btn-outline-dark mt-3">Ver cardápio</a>
-  <a href="{{ url_for('restaurantes.listar') }}" class="btn btn-link mt-3">← Voltar</a>
+{% extends "base2.html" %}{% block titulo %}Detalhes do restaurante{% endblock %}
+{% block conteudo %}
+{% set aba = 'restaurantes' %}{% include 'gestao/_nav.html' %}
+<div class="card form dl">
+  <h2>{{ restaurante.nome }}</h2>
+  <p><b>Categoria:</b> {{ restaurante.categoria }}</p>
+  <p><b>Descrição:</b> {{ restaurante.descricao or '-' }}</p>
+  <p><b>Endereço:</b> {{ restaurante.endereco }} - {{ restaurante.cidade }}</p>
+  <p><b>Telefone:</b> {{ restaurante.telefone or '-' }}</p>
+  <p><b>Taxa de entrega:</b> {{ restaurante.taxa_entrega|brl }}</p>
+  <p><b>Tempo de entrega:</b> {{ restaurante.tempo_entrega_min }}-{{ restaurante.tempo_entrega_max }} min</p>
+  <p><b>Avaliação:</b> {{ restaurante.avaliacao }} ⭐</p>
+  <p><b>Dono:</b> {{ restaurante.dono_nome }} ({{ restaurante.dono_email }})</p>
+  <p><b>Status:</b> {{ 'Ativo' if restaurante.ativo else 'Inativo' }}</p>
+  <p><b>Criado em:</b> {{ restaurante.data_criacao }}</p>
+  <p><a class="btn sec" href="{{ url_for('produtos.listar', restaurante_id=restaurante.id) }}">Ver cardápio</a>
+     <a class="btn sec" href="{{ url_for('restaurantes.editar', restaurante_id=restaurante.id) }}">Editar</a>
+     <a class="btn sec" href="{{ url_for('restaurantes.listar') }}">← Voltar</a></p>
+</div>
 {% endblock %}

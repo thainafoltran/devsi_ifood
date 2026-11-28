@@ -1,65 +1,26 @@
-{% extends "base2.html" %}
-{% block title %}Produtos{% endblock %}
-{% block content %}
-  <div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="mb-0">
-      {% if restaurante_id %}
-        Cardápio do restaurante
-      {% else %}
-        Todos os produtos
-      {% endif %}
-    </h2>
-    <a href="{{ url_for('produtos.criar') }}" class="btn btn-success">+ Novo Produto</a>
-  </div>
-
-  <form method="get" class="mb-3 d-flex gap-2" style="max-width:400px;">
-    <select name="restaurante_id" class="form-select" onchange="this.form.submit()">
-      <option value="">Todos os restaurantes</option>
-      {% for r in restaurantes %}
-        <option value="{{ r.id }}" {{ 'selected' if restaurante_id == r.id else '' }}>{{ r.nome }}</option>
-      {% endfor %}
-    </select>
-  </form>
-
-  <table class="table table-striped bg-white shadow-sm">
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Nome</th>
-        <th>Restaurante</th>
-        <th>Categoria</th>
-        <th>Preço</th>
-        <th>Disponível</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for p in produtos %}
-      <tr>
-        <td>{{ p.id }}</td>
-        <td>{{ p.nome }}</td>
-        <td>{{ p.restaurante_nome }}</td>
-        <td>{{ p.categoria }}</td>
-        <td>R$ {{ "%.2f"|format(p.preco) }}</td>
-        <td>
-          {% if p.disponivel %}
-            <span class="badge bg-success">Sim</span>
-          {% else %}
-            <span class="badge bg-secondary">Não</span>
-          {% endif %}
-        </td>
-        <td class="text-end">
-          <a href="{{ url_for('produtos.detalhe', produto_id=p.id) }}" class="btn btn-sm btn-outline-primary">Ver</a>
-          <a href="{{ url_for('produtos.editar', produto_id=p.id) }}" class="btn btn-sm btn-outline-secondary">Editar</a>
-          <form action="{{ url_for('produtos.excluir', produto_id=p.id) }}" method="post" class="d-inline"
-                onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
-            <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
-          </form>
-        </td>
-      </tr>
-      {% else %}
-      <tr><td colspan="7" class="text-center text-muted">Nenhum produto cadastrado ainda.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+{% extends "base2.html" %}{% block titulo %}Lanches e refeições (gestão){% endblock %}
+{% block conteudo %}
+{% set aba = 'produtos' %}{% include 'gestao/_nav.html' %}
+<div class="row"><h2 style="flex:1">{{ 'Cardápio do restaurante' if restaurante_id else 'Todos os lanches e refeições' }}</h2>
+  <a class="btn" href="{{ url_for('produtos.criar') }}">+ Novo produto</a></div>
+<form method="get" class="card row">
+  <select name="restaurante_id" onchange="this.form.submit()">
+    <option value="">Todos os restaurantes</option>
+    {% for r in restaurantes %}<option value="{{ r.id }}" {{ 'selected' if restaurante_id == r.id else '' }}>{{ r.nome }}</option>{% endfor %}
+  </select>
+</form>
+<div class="card scroll-x"><table>
+  <tr><th>#</th><th>Nome</th><th>Restaurante</th><th>Categoria</th><th>Preço</th><th>Disponível</th><th></th></tr>
+  {% for p in produtos %}
+  <tr>
+    <td>{{ p.id }}</td><td>{{ p.nome }}</td><td>{{ p.restaurante_nome }}</td><td>{{ p.categoria }}</td><td>{{ p.preco|brl }}</td>
+    <td><span class="tag {{ 'ok' if p.disponivel else 'off' }}">{{ 'Sim' if p.disponivel else 'Não' }}</span></td>
+    <td><div class="row">
+      <a class="btn sec sm" href="{{ url_for('produtos.detalhe', produto_id=p.id) }}">Ver</a>
+      <a class="btn sec sm" href="{{ url_for('produtos.editar', produto_id=p.id) }}">Editar</a>
+      <form action="{{ url_for('produtos.excluir', produto_id=p.id) }}" method="post" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
+        <button class="btn sm">Excluir</button></form></div></td>
+  </tr>
+  {% else %}<tr><td colspan="7" class="mut">Nenhum produto cadastrado ainda.</td></tr>{% endfor %}
+</table></div>
 {% endblock %}
